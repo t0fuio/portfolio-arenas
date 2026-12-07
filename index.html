@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Johann | Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <header>
+        <nav class="navbar">
+
+            <h2 class="logo"></h2>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="menu-btn"
+                    type="button"
+                    aria-label="Toggle menu"
+                    aria-expanded="false"
+                    onclick="toggleMenu()">
+                ☰
+            </button>
+
+        </nav>
+    </header>
+
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p class="intro">hello, my name is</p>
+
+            <h1>JOHANN :)</h1>
+
+            <h3>Computer Science Student </h3>
+
+            <p class="hero-description">
+                A Computer Science student specializing in Software Engineering and a 
+                beginner developer with a growing interest in web development, 
+                software development, and UI/UX design. I'm eager to learn, 
+                explore new technologies, and improve my skills through hands-on projects and practical experiences.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn primary">View Projects</a>
+                <a href="#contact" class="btn secondary">Contact Me</a>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="assets/photojc.png" alt="Profile Photo">
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+
+        <p class="section-label">GET TO KNOW ME</p>
+
+        <h2>About Me</h2>
+
+        <p class="about-text">
+            I am a Computer Science student specializing in Software Engineering.
+            I enjoy developing applications, exploring new technologies,
+            and creating practical solutions to real-world problems.
+
+            I am continuously improving my technical skills and looking
+            for opportunities to gain hands-on experience in the IT industry.
+        </p>
+
+        <div class="education">
+
+            <h3>Education</h3>
+
+            <p>
+                <strong>Bachelor of Science in Computer Science</strong>
+            </p>
+
+            <p>Specialization in Software Engineering</p>
+            <p>FEU Institute of Technology</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+    <section id="skills" class="section gray">
+
+        <p class="section-label">WHAT I WORK WITH</p>
+
+        <h2>Technical Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>Programming</h3>
+                <p>Java</p>
+                <p>Python</p>
+                <p>C++</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Web Development</h3>
+                <p>HTML</p>
+                <p>CSS</p>
+                <p>JavaScript</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Tools & Design</h3>
+                <p>Figma</p>
+                <p>Android Studio</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Other Tools</h3>
+                <p>Canva</p>
+                <p>CapCut</p>
+                <p>Adobe Photoshop</p>
+                <p>Adobe Illustrator</p>
+                <p>Microsoft Excel</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+
+        <p class="section-label">MY RECENT WORK</p>
+
+        <h2>Featured Projects</h2>
+
+        <div class="projects-container">
+
+            <!-- SKINSYNC -->
+            <div class="project-card clickable"
+                 role="button"
+                 tabindex="0"
+                 aria-haspopup="dialog"
+                 onclick="openModal('skinsyncModal')"
+                 onkeydown="if(event.key === 'Enter' || event.key === ' ') {
+                     event.preventDefault();
+                     openModal('skinsyncModal');
+                 }">
+
+                <img src="assets/skinsync.png" alt="SkinSync Project">
+
+                <div class="project-info">
+
+                    <h3>SkinSync</h3>
+
+                    <p>
+                        A personalized recommendation platform for acne-prone
+                        skin integrating skin classification, product matching,
+                        and acne management.
+                    </p>
+
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>Flutter</span>
+                        <span>Tesseract OCR</span>
+                        <span>CIELAB and K-Means</span>
+                    </div>
+
+                    <p class="view-project">
+                        View Project Details &rarr;
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- KUKI CRUMBS -->
+    <div class="project-card clickable"
+        role="button"
+        tabindex="0"
+        aria-haspopup="dialog"
+        onclick="openModal('kukiModal')"
+        onkeydown="if(event.key === 'Enter' || event.key === ' ') {
+         event.preventDefault();
+         openModal('kukiModal');
+     }">
+
+    <img src="assets/kuki-02.png" alt="Kuki Crumbs Project">
+
+    <div class="project-info">
+
+        <h3>Kuki Crumbs</h3>
+
+        <p>
+            A web-based e-commerce platform for a cookie business
+            featuring user authentication, online shopping,
+            cart management, checkout, and an integrated
+            administrative inventory management system.
+        </p>
+
+        <div class="tags">
+            <span>PHP</span>
+            <span>MySQL</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>E-Commerce</span>
+        </div>
+
+                <p class="view-project">
+            View Project Details &rarr;
+        </p>
+
+
+    </div> 
+</div> 
+</div> 
+</section>
+
+    <!-- KUKI CRUMBS PROJECT MODAL -->
+<dialog id="kukiModal"
+        class="project-modal"
+        aria-labelledby="kukiTitle">
+
+    <div class="modal-content">
+
+        <!-- CLOSE BUTTON -->
+        <button class="close-modal"
+                type="button"
+                aria-label="Close project details"
+                onclick="closeModal('kukiModal')">
+            &times;
+        </button>
+
+
+        <!-- PROJECT HEADER -->
+        <div class="modal-header">
+
+            <p class="section-label">PROJECT SHOWCASE</p>
+
+            <h2 id="kukiTitle">Kuki Crumbs</h2>
+
+            <p class="modal-subtitle">
+                E-Commerce Website with Integrated Inventory
+                and Product Management System
+            </p>
+
+            <div class="tags">
+                <span>PHP</span>
+                <span>MySQL</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>E-Commerce</span>
+            </div>
+
+        </div>
+
+
+        <!-- PROJECT OVERVIEW -->
+        <div class="modal-section">
+
+            <h3>Project Overview</h3>
+
+            <p>
+                Kuki Crumbs is a web-based e-commerce platform
+                developed for a cookie business, providing
+                customers with a convenient online shopping
+                experience while supporting product and
+                inventory management for administrators.
+            </p>
+
+            <p>
+                The system integrates user registration,
+                authentication, product browsing, shopping
+                cart management, checkout, and order confirmation.
+                It also includes an administrative dashboard
+                for managing product information, prices,
+                images, and available stock quantities.
+            </p>
+
+        </div>
+
+
+        <!-- CUSTOMER INTERFACE -->
+        <div class="modal-section">
+
+            <h3>Customer Interface</h3>
+
+            <p class="screenshot-description">
+                Explore the customer journey from account
+                registration to completing an online purchase.
+            </p>
+
+            <div class="web-screenshots">
+
+                <!-- SIGNUP -->
+                <div class="web-screenshot-item">
+
+                    <img src="assets/REGISTRATION.png"
+                         alt="Kuki Crumbs Registration Page"
+                         loading="lazy">
+
+                    <h4>User Registration</h4>
+
+                    <p>
+                        Allows new customers to create an
+                        account using their personal information
+                        and login credentials.
+                    </p>
+
+                </div>
+
+
+                <!-- LOGIN -->
+                <div class="web-screenshot-item">
+
+                    <img src="assets/LOGIN.png"
+                         alt="Kuki Crumbs Login Page"
+                         loading="lazy">
+
+                    <h4>User Login</h4>
+
+                    <p>
+                        Allows registered customers to access
+                        the online shopping platform.
+                    </p>
+
+                </div>
+
+
+                <!-- HOMEPAGE -->
+                <div class="web-screenshot-item">
+
+                    <img src="assets/HOMEPAGE.png"
+                         alt="Kuki Crumbs Homepage"
+                         loading="lazy">
+
+                    <h4>Homepage</h4>
+
+                    <p>
+                        Introduces the Kuki Crumbs brand
+                        and showcases its cookie products.
+                    </p>
+
+                </div>
+
+
+                <!-- SHOP PAGE -->
+                <div class="web-screenshot-item">
+
+                    <img src="assets/PRODUCTS.png"
+                         alt="Kuki Crumbs Product Catalog"
+                         loading="lazy">
+
+                    <h4>Product Catalog</h4>
+
+                    <p>
+                        Displays available products,
+                        descriptions, prices, stock quantities,
+                        and add-to-cart options.
+                    </p>
+
+                </div>
+
+
+                <!-- SHOPPING CART -->
+                <div class="web-screenshot-item">
+
+                    <img src="assets/SHOPPING CART.png"
+                         alt="Kuki Crumbs Shopping Cart"
+                         loading="lazy">
+
+                    <h4>Shopping Cart</h4>
+
+                    <p>
+                        Allows customers to review selected
+                        products, adjust quantities, remove items,
+                        and view their total purchase amount.
+                    </p>
+
+                </div>
+
+
+                <!-- CHECKOUT -->
+                <div class="web-screenshot-item">
+
+                    <img src="assets/CHECKOUT PAGE.png"
+                         alt="Kuki Crumbs Checkout Page"
+                         loading="lazy">
+
+                    <h4>Checkout</h4>
+
+                    <p>
+                        Collects customer billing information
+                        and payment details while displaying
+                        the complete order summary.
+                    </p>
+
+                </div>
+
+
+                <!-- ORDER CONFIRMATION -->
+                <div class="web-screenshot-item">
+
+                    <img src="assets/ORDER CONFIRMATION.png"
+                         alt="Kuki Crumbs Order Confirmation"
+                         loading="lazy">
+
+                    <h4>Order Confirmation</h4>
+
+                    <p>
+                        Displays the order ID, purchased products,
+                        quantities, individual prices, and total
+                        amount after completing an order.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADMINISTRATIVE INTERFACE -->
+        <div class="modal-section">
+
+            <h3>Administrative Interface</h3>
+
+            <p class="screenshot-description">
+                A centralized dashboard for managing products
+                and monitoring available inventory.
+            </p>
+
+            <div class="admin-screenshots">
+
+                <div class="web-screenshot-item">
+
+                    <img src="assets/DASHBOARD.png"
+                         alt="Kuki Crumbs Admin Dashboard"
+                         loading="lazy">
+
+                    <h4>Admin Dashboard</h4>
+
+                    <p>
+                        Allows administrators to add new products,
+                        upload product images, specify prices and
+                        stock quantities, view existing product
+                        records, and delete products.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- HOW IT WORKS -->
+        <div class="modal-section">
+
+            <h3>How It Works</h3>
+
+            <div class="feature-list">
+
+                <div class="feature-item">
+
+                    <span class="feature-number">01</span>
+
+                    <h4>User Authentication</h4>
+
+                    <p>
+                        Customers create an account and log in
+                        to access the online store and its
+                        shopping features.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <span class="feature-number">02</span>
+
+                    <h4>Product Browsing</h4>
+
+                    <p>
+                        Customers explore the product catalog
+                        containing product images, descriptions,
+                        prices, and available stock quantities.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <span class="feature-number">03</span>
+
+                    <h4>Shopping Cart Management</h4>
+
+                    <p>
+                        Selected products are added to the
+                        shopping cart, where customers can
+                        modify quantities, remove items, and
+                        review their total amount payable.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <span class="feature-number">04</span>
+
+                    <h4>Checkout and Payment Details</h4>
+
+                    <p>
+                        Customers provide their billing
+                        information, select a payment method,
+                        and submit their order through the
+                        checkout interface.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <span class="feature-number">05</span>
+
+                    <h4>Order Confirmation</h4>
+
+                    <p>
+                        The system displays a confirmation
+                        page containing an order ID and
+                        a detailed summary of the purchase.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <span class="feature-number">06</span>
+
+                    <h4>Product and Inventory Management</h4>
+
+                    <p>
+                        Administrators manage product records,
+                        descriptions, prices, stock quantities,
+                        and product images through the
+                        administrative dashboard.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TECHNOLOGIES USED -->
+        <div class="modal-section">
+
+            <h3>Technologies Used</h3>
+
+            <div class="technology-list">
+
+                <div class="technology-item">
+
+                    <h4>PHP</h4>
+
+                    <p>
+                        Handles server-side functionality,
+                        user authentication, shopping cart
+                        operations, and order processing.
+                    </p>
+
+                </div>
+
+
+                <div class="technology-item">
+
+                    <h4>MySQL</h4>
+
+                    <p>
+                        Stores and manages user accounts,
+                        product information, inventory,
+                        and order-related data.
+                    </p>
+
+                </div>
+
+
+                <div class="technology-item">
+
+                    <h4>HTML</h4>
+
+                    <p>
+                        Provides the structure of the
+                        customer-facing website and
+                        administrative interface.
+                    </p>
+
+                </div>
+
+
+                <div class="technology-item">
+
+                    <h4>CSS</h4>
+
+                    <p>
+                        Provides visual styling, layouts,
+                        branding, and interface design
+                        throughout the website.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MODAL FOOTER -->
+        <div class="modal-footer">
+
+            <button class="btn primary"
+                    type="button"
+                    onclick="closeModal('kukiModal')">
+                Back to Projects
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+    </section>
+
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section">
+
+        <p class="section-label">LEARNING & DEVELOPMENT</p>
+
+        <h2>Certifications & Training</h2>
+
+        <p class="cert-description">
+            Continuously learning and developing my knowledge
+            through online courses, training, and professional development.
+        </p>
+
+        <div class="certifications-container">
+
+            <div class="cert-card">
+
+                <div class="cert-icon">📜</div>
+
+                <div class="cert-info">
+                    <h3>CCNA: Introduction to Networks</h3>
+                    <p>Cisco Networking Academy</p>
+                    <span>August 2024</span>
+                </div>
+
+            </div>
+
+            <div class="cert-card">
+
+                <div class="cert-icon">📜</div>
+
+                <div class="cert-info">
+                    <h3>Information Technology Specialist: Python</h3>
+                    <p>Certiport</p>
+                    <span>July 2024</span>
+                </div>
+
+            </div>
+
+            <div class="cert-card">
+
+                <div class="cert-icon">📜</div>
+
+                <div class="cert-info">
+                    <h3>PMI Project Management Ready</h3>
+                    <p>Project Management Institute</p>
+                    <span>March 2026</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section id="contact" class="section gray">
+
+        <p class="section-label">LET'S CONNECT</p>
+
+        <h2>Get In Touch</h2>
+
+        <p>
+            I am open to internship opportunities and collaborations.
+            Feel free to reach out!
+        </p>
+
+        <div class="contact-links">
+
+            <a href="mailto:johannarenas2004@gmail.com">
+                Email Me
+            </a>
+
+            <a href="https://github.com/t0fuio"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a href="https://ph.linkedin.com/in/johann-arenas-3b7886410"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Johann Arenas. All Rights Reserved.</p>
+    </footer>
+
+
+    <!-- SKINSYNC PROJECT MODAL -->
+    <dialog id="skinsyncModal"
+            class="project-modal"
+            aria-labelledby="skinsyncTitle">
+
+        <div class="modal-content">
+
+            <!-- CLOSE BUTTON -->
+            <button class="close-modal"
+                    type="button"
+                    aria-label="Close project details"
+                    onclick="closeModal('skinsyncModal')">
+                &times;
+            </button>
+
+
+            <!-- PROJECT HEADER -->
+            <div class="modal-header">
+
+                <p class="section-label">PROJECT SHOWCASE</p>
+
+                <h2 id="skinsyncTitle">SkinSync</h2>
+
+                <p class="modal-subtitle">
+                    Personalized Skincare Recommendation Application
+                </p>
+
+                <div class="tags">
+                    <span>Python</span>
+                    <span>Flutter</span>
+                    <span>Tesseract OCR</span>
+                    <span>CIELAB</span>
+                    <span>K-Means Clustering</span>
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT OVERVIEW -->
+            <div class="modal-section">
+
+                <h3>Project Overview</h3>
+
+                <p>
+                    SkinSync is a mobile application designed to provide
+                    personalized skincare recommendations for individuals
+                    with acne-prone skin.
+                </p>
+
+                <p>
+                    The application integrates skin classification,
+                    ingredient recognition, product matching, and acne
+                    management to help users make more informed
+                    skincare decisions.
+                </p>
+
+            </div>
+
+
+            <!-- APPLICATION SCREENSHOTS -->
+            <div class="modal-section">
+
+                <h3>Application Screenshots</h3>
+
+                <p class="screenshot-description">
+                    Explore the different features and interfaces of SkinSync.
+                </p>
+
+                <div class="app-screenshots">
+
+                    <div class="screenshot-item">
+
+                        <img src="assets/HOME-SCREEN.png"
+                             alt="SkinSync Home Screen"
+                             loading="lazy">
+
+                        <h4>Home Screen</h4>
+
+                        <p>
+                            Access the main features of the application.
+                        </p>
+
+                    </div>
+
+                    <div class="screenshot-item">
+
+                        <img src="assets/SKIN-QUIZ.png"
+                             alt="Skin Analysis Screen"
+                             loading="lazy">
+
+                        <h4>Skin Quiz</h4>
+
+                        <p>
+                            Answer question to help the app determine your skin type.
+                        </p>
+
+                    </div>
+
+                    <div class="screenshot-item">
+
+                        <img src="assets/SKIN-ANALYSIS.png"
+                             alt="Product Scanner"
+                             loading="lazy">
+
+                        <h4>Skin Analysis</h4>
+
+                        <p>
+                            Scan skincare product ingredient labels.
+                        </p>
+
+                    </div>
+
+                    <div class="screenshot-item">
+
+                        <img src="assets/RECOMMENDATIONS.png"
+                             alt="Recommendation Results"
+                             loading="lazy">
+
+                        <h4>Recommendations</h4>
+
+                        <p>
+                            View personalized skincare recommendations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HOW IT WORKS -->
+            <div class="modal-section">
+
+                <h3>How It Works</h3>
+
+                <div class="feature-list">
+
+                    <div class="feature-item">
+
+                        <span class="feature-number">01</span>
+
+                        <h4>Skin Classification</h4>
+
+                        <p>
+                            The application uses CIELAB color space
+                            and K-Means clustering to analyze skin
+                            image characteristics for classification.
+                        </p>
+
+                    </div>
+
+                    <div class="feature-item">
+
+                        <span class="feature-number">02</span>
+
+                        <h4>Ingredient Recognition</h4>
+
+                        <p>
+                            Tesseract Optical Character Recognition
+                            (OCR) extracts ingredient information
+                            from skincare product labels.
+                        </p>
+
+                    </div>
+
+                    <div class="feature-item">
+
+                        <span class="feature-number">03</span>
+
+                        <h4>Product Matching</h4>
+
+                        <p>
+                            The application matches skincare products
+                            based on the user's skin profile and
+                            product ingredient information.
+                        </p>
+
+                    </div>
+
+                    <div class="feature-item">
+
+                        <span class="feature-number">04</span>
+
+                        <h4>Acne Management</h4>
+
+                        <p>
+                            SkinSync supports acne management by
+                            providing personalized skincare information
+                            and product recommendations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TECHNOLOGIES USED -->
+            <div class="modal-section">
+
+                <h3>Technologies Used</h3>
+
+                <div class="technology-list">
+
+                    <div class="technology-item">
+                        <h4>Flutter</h4>
+                        <p>Mobile application development and user interface.</p>
+                    </div>
+
+                    <div class="technology-item">
+                        <h4>Python</h4>
+                        <p>Image processing and algorithm implementation.</p>
+                    </div>
+
+                    <div class="technology-item">
+                        <h4>Tesseract OCR</h4>
+                        <p>Text extraction from product ingredient labels.</p>
+                    </div>
+
+                    <div class="technology-item">
+                        <h4>CIELAB and K-Means</h4>
+                        <p>Color analysis and image clustering.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODAL FOOTER -->
+            <div class="modal-footer">
+
+                <button class="btn primary"
+                        type="button"
+                        onclick="closeModal('skinsyncModal')">
+                    Back to Projects
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // MOBILE NAVIGATION
+        function toggleMenu() {
+
+            const navLinks = document.getElementById("navLinks");
+            const menuBtn = document.querySelector(".menu-btn");
+
+            navLinks.classList.toggle("show");
+
+            menuBtn.setAttribute(
+                "aria-expanded",
+                navLinks.classList.contains("show")
+            );
+
+        }
+
+
+        // CLOSE MOBILE MENU WHEN LINK IS CLICKED
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", function() {
+
+                document.getElementById("navLinks")
+                    .classList.remove("show");
+
+                document.querySelector(".menu-btn")
+                    .setAttribute("aria-expanded", "false");
+
+                document.querySelectorAll(".nav-links a")
+                    .forEach(item => item.classList.remove("active"));
+
+                this.classList.add("active");
+
+            });
+
+        });
+
+
+        // OPEN PROJECT MODAL
+        function openModal(modalId) {
+
+            const modal = document.getElementById(modalId);
+
+            if (!modal.open) {
+
+                modal.showModal();
+
+                document.body.classList.add("modal-open");
+
+                modal.scrollTop = 0;
+
+            }
+
+        }
+
+
+        // CLOSE PROJECT MODAL
+        function closeModal(modalId) {
+
+            const modal = document.getElementById(modalId);
+
+            modal.close();
+
+        }
+
+
+        // MODAL EVENTS
+        document.querySelectorAll(".project-modal").forEach(modal => {
+
+            // Restore page scrolling after closing
+            modal.addEventListener("close", function() {
+
+                document.body.classList.remove("modal-open");
+
+            });
+
+            // Close when clicking outside the modal
+            modal.addEventListener("click", function(event) {
+
+                if (event.target === modal) {
+
+                    const rect = modal.getBoundingClientRect();
+
+                    const outside =
+                        event.clientX < rect.left ||
+                        event.clientX > rect.right ||
+                        event.clientY < rect.top ||
+                        event.clientY > rect.bottom;
+
+                    if (outside) {
+                        modal.close();
+                    }
+
+                }
+
+            });
+
+        });
+
+
+        // ACTIVE NAVIGATION WHILE SCROLLING
+        const sections = document.querySelectorAll("section[id]");
+        const navItems = document.querySelectorAll(".nav-links a");
+
+        window.addEventListener("scroll", function() {
+
+            let current = "home";
+
+            sections.forEach(section => {
+
+                const sectionTop = section.offsetTop - 150;
+
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute("id");
+                }
+
+            });
+
+            navItems.forEach(link => {
+
+                link.classList.remove("active");
+
+                if (link.getAttribute("href") === "#" + current) {
+                    link.classList.add("active");
+                }
+
+            });
+
+        });
+
+    </script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

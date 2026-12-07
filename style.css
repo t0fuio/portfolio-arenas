@@ -1,0 +1,912 @@
+/* =====================================================
+   TABLE OF CONTENTS
+   1. Variables
+   2. Base
+   3. Animations
+   4. Header & Navigation
+   5. Hero
+   6. Buttons
+   7. Sections (shared)
+   8. Skills
+   9. Projects
+  10. Certifications
+  11. Contact & Footer
+  12. Project Modal
+  13. Responsive (768 / 600 / 560 / 400)
+  14. Reduced Motion
+   ===================================================== */
+
+
+/* =====================================================
+   1. VARIABLES
+   ===================================================== */
+:root {
+    /* Maroon palette */
+    --maroon:       #4e0b0b;
+    --maroon-light: #7b2a2a;
+    --maroon-tint:  #f7e8e4;
+    --maroon-rgb:   78, 11, 11;      /* for rgba(var(--maroon-rgb), 0.1) */
+
+    /* Neutrals */
+    --ink:    #252525;
+    --muted:  #666;
+    --bg:     #fbf3f0;
+    --border: #e8cfc9;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =====================================================
+   2. BASE
+   ===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 8% 12%,  #f3d9d2 0, transparent 38%),
+        radial-gradient(circle at 92% 38%, #f6e2dc 0, transparent 42%),
+        radial-gradient(circle at 25% 92%, #ecc9c0 0, transparent 38%),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+/* Soft glow that follows the cursor (position set by script.js) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle 380px at var(--mx, 50%) var(--my, 30%),
+                rgba(123, 42, 42, 0.22), rgba(123, 42, 42, 0) 70%);
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+body.glow-on::before { opacity: 1; }
+body.modal-open      { overflow: hidden; }
+
+h1, h2, h3, .logo { font-weight: 600; }
+
+::selection { background: var(--maroon-light); color: #fff; }
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--maroon);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   3. ANIMATIONS
+   ===================================================== */
+@keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes slide-in {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.reveal { opacity: 0; }
+
+.reveal.visible {
+    opacity: 1;
+    animation: rise 0.8s var(--ease) backwards;
+    animation-delay: var(--d, 0s);
+}
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--maroon), var(--maroon-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 200;
+}
+
+
+/* =====================================================
+   4. HEADER & NAVIGATION
+   ===================================================== */
+header {
+    width: 100%;
+    padding: 20px 10%;
+    background: rgba(251, 243, 240, 0.88);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(var(--maroon-rgb), 0.12);
+    box-shadow: 0 2px 10px rgba(var(--maroon-rgb), 0.06);
+    transition: padding 0.3s var(--ease), box-shadow 0.3s;
+}
+
+header.scrolled {
+    padding: 12px 10%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    color: var(--maroon);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: var(--maroon);
+    transition: transform 0.3s var(--ease);
+}
+
+.menu-btn[aria-expanded="true"] { transform: rotate(90deg); }
+
+
+/* =====================================================
+   5. HERO
+   ===================================================== */
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 12%;
+    gap: 100px;
+}
+
+.hero-content {
+    max-width: 900px;
+    flex: 9;
+}
+
+.hero-content > *              { animation: rise 0.9s var(--ease) both; }
+.hero-content > :nth-child(2)  { animation-delay: 0.1s; }
+.hero-content > :nth-child(3)  { animation-delay: 0.2s; }
+.hero-content > :nth-child(4)  { animation-delay: 0.3s; }
+.hero-content > :nth-child(5)  { animation-delay: 0.4s; }
+
+.intro {
+    color: var(--maroon);
+    font-weight: 600;
+    font-size: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 65px);
+    margin: 10px 0;
+}
+
+.hero h3 {
+    font-size: 19px;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.hero-description {
+    line-height: 1.8;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-image {
+    position: relative;
+    isolation: isolate;
+    animation: slide-in 1s var(--ease) 0.2s both;
+}
+
+.hero-image img {
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 140px 140px 28px 50px;
+    display: block;
+    transition: transform 0.5s var(--ease);
+}
+
+.hero-image:hover img { transform: translate(-4px, -4px); }
+
+
+/* =====================================================
+   6. BUTTONS (shared by nav, hero and contact)
+   ===================================================== */
+.btn,
+.nav-links a,
+.contact-links a {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid var(--maroon);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s,
+                background-size 0.4s var(--ease), background-position 0.4s, color 0.4s;
+}
+
+/* Outline style: fills in on hover */
+.secondary,
+.nav-links a,
+.contact-links a {
+    color: var(--maroon);
+    background: linear-gradient(var(--maroon), var(--maroon)) no-repeat left / 0% 100%;
+}
+
+.secondary:hover,
+.nav-links a:hover,
+.contact-links a:hover {
+    background-size: 100% 100%;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Solid style */
+.primary,
+.nav-links a.active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--maroon), var(--maroon-light));
+    background-size: 200% 100%;
+    background-position: left;
+}
+
+.primary:hover,
+.nav-links a.active:hover {
+    background-position: right;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(var(--maroon-rgb), 0.35);
+}
+
+.btn:active,
+.nav-links a:active,
+.contact-links a:active { transform: translateY(0) scale(0.97); }
+
+
+/* =====================================================
+   7. SECTIONS (shared)
+   ===================================================== */
+.section {
+    padding: 90px 12%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 40px;
+    margin: 10px 0 30px;
+}
+
+.section h2::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 3px;
+    margin: 12px auto 0;
+    border-radius: 3px;
+    background: var(--maroon);
+    transition: width 0.8s var(--ease) 0.3s;
+}
+
+.section h2.visible::after { width: 50px; }
+
+.section-label {
+    color: var(--maroon);
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.gray { background: rgba(var(--maroon-rgb), 0.05); }
+
+/* About */
+.about-text {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.education {
+    margin-top: 35px;
+    line-height: 2;
+}
+
+
+/* =====================================================
+   8. SKILLS (small squares in one horizontal line)
+   ===================================================== */
+.skills-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.skill-card {
+    flex: 0 1 200px;
+    min-width: 140px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(14px);
+    background-repeat: no-repeat;
+    background-position: top left;
+    background-size: 0% 4px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(var(--maroon-rgb), 0.12);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s, background-size 0.5s var(--ease);
+}
+
+.skill-card h3 {
+    font-size: 16px;
+    color: var(--maroon);
+    margin-bottom: 8px;
+}
+
+.skill-card p              { transition: transform 0.3s var(--ease), color 0.3s; }
+.skill-card p:hover        { transform: translateX(6px); color: var(--maroon); }
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 50px rgba(var(--maroon-rgb), 0.22);
+    background-size: 100% 4px;
+}
+
+
+/* =====================================================
+   9. PROJECTS
+   ===================================================== */
+.projects-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;   /* centers every row, including a lone last card */
+    gap: 35px;
+    max-width: 1100px;
+    margin: 50px auto 0;
+}
+
+.project-card {
+    flex: 0 1 520px;
+    max-width: 100%;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 24px;
+    background:
+        linear-gradient(white, white) padding-box,
+        linear-gradient(135deg, var(--maroon), var(--maroon-light), #d9b8b0) border-box;
+    box-shadow: 0 10px 40px rgba(var(--maroon-rgb), 0.12);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(var(--maroon-rgb), 0.22);
+}
+
+.project-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s var(--ease);
+}
+
+.project-card:hover img { transform: scale(1.04); }
+
+.project-info {
+    padding: 30px;
+    text-align: left;
+}
+
+.project-info h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+    transition: color 0.3s;
+}
+
+.project-card:hover h3 { color: var(--maroon); }
+
+.project-info p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.project-info .view-project {
+    color: var(--maroon);
+    font-weight: 600;
+    margin-top: 18px;
+}
+
+.clickable { cursor: pointer; }
+
+.clickable:focus-visible {
+    outline: 3px solid var(--maroon);
+    outline-offset: 5px;
+}
+
+/* Tech tags (used on cards and in the modal) */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.tags span {
+    background: var(--maroon-tint);
+    color: var(--maroon);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    transition: background 0.3s, color 0.3s, transform 0.3s var(--ease);
+}
+
+.tags span:hover {
+    background: var(--maroon);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   10. CERTIFICATIONS
+   ===================================================== */
+.cert-description {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.certifications-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 900px;
+    margin: 40px auto 0;
+}
+
+.cert-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    text-align: left;
+    background: linear-gradient(90deg, var(--maroon), var(--maroon-light));
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(var(--maroon-rgb), 0.15);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+
+.cert-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(var(--maroon-rgb), 0.28);
+}
+
+.cert-icon {
+    min-width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--maroon-tint);
+    border-radius: 10px;
+    font-size: 25px;
+}
+
+.cert-info h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.cert-info p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+}
+
+.cert-info span {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--maroon-tint);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   11. CONTACT & FOOTER
+   ===================================================== */
+.contact-links {
+    margin-top: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #2a0808;
+    color: #fff;
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   12. PROJECT MODAL
+   ===================================================== */
+.project-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(1000px, calc(100% - 32px));
+    max-width: none;
+    max-height: 90dvh;
+    padding: 0;
+    border: 1px solid var(--maroon-light);
+    border-radius: 24px;
+    background: #fffaf8;
+    color: var(--ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+}
+
+.project-modal[open] { animation: rise 0.35s var(--ease); }
+
+.project-modal::backdrop {
+    background: rgba(42, 8, 8, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+.modal-content {
+    position: relative;
+    padding: 40px;
+    text-align: left;
+}
+
+.close-modal {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--maroon-tint);
+    color: var(--ink);
+    font-size: 28px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.close-modal:hover {
+    background: var(--maroon);
+    color: #fff;
+}
+
+.modal-header {
+    padding: 0 35px 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 { font-size: 40px; margin: 8px 0; }
+.modal-subtitle  { color: var(--muted); font-size: 15px; }
+
+.modal-section    { margin-top: 30px; }
+.modal-section h3 { font-size: 22px; margin-bottom: 14px; }
+
+.modal-section p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.modal-footer {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* --- Mobile app screenshots (4 across) --- */
+.app-screenshots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    margin: 25px auto 0;
+    align-items: start;
+    justify-items: center;
+}
+
+.screenshot-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.screenshot-item img {
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    height: 300px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto;
+    background: var(--maroon-tint);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.screenshot-item h4 {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 25px 0 10px;
+}
+
+.screenshot-item p {
+    max-width: 190px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* --- Web screenshots (2 across) --- */
+.web-screenshots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    margin: 25px auto 0;
+    justify-items: center;
+    align-items: start;
+}
+
+.web-screenshot-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.web-screenshot-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid rgba(var(--maroon-rgb), 0.2);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(var(--maroon-rgb), 0.12);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s;
+}
+
+.web-screenshot-item img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(var(--maroon-rgb), 0.2);
+}
+
+.web-screenshot-item h4 {
+    width: 100%;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 18px 0 8px;
+    color: var(--ink);
+}
+
+.web-screenshot-item p {
+    max-width: 350px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* --- Features & technologies --- */
+.feature-list,
+.technology-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.feature-item,
+.technology-item {
+    padding: 22px;
+    border-radius: 16px;
+    background: var(--maroon-tint);
+    border: 1px solid var(--border);
+}
+
+.feature-item h4,
+.technology-item h4 { margin-bottom: 8px; }
+
+.feature-number {
+    display: inline-block;
+    background: var(--maroon);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+
+/* =====================================================
+   13. RESPONSIVE (largest to smallest)
+   ===================================================== */
+
+/* ---------- Tablet / mobile: 768px ---------- */
+@media (max-width: 768px) {
+    header,
+    header.scrolled { padding: 12px 7%; }
+
+    .menu-btn { display: block; }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 20px 7%;
+        background: var(--bg);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s;
+    }
+
+    /* Both class names are supported (.active or .show) */
+    .nav-links.active,
+    .nav-links.show {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 50px 7%;
+        gap: 30px;
+    }
+
+    .hero-buttons { justify-content: center; }
+
+    .hero-image img {
+        width: 200px;
+        height: 230px;
+        border-radius: 100px 100px 20px 36px;
+    }
+
+    .section { padding: 65px 7%; }
+
+    .project-card       { flex-basis: 100%; }
+    .project-card img   { height: 220px; }
+    .project-info       { padding: 22px; }
+
+    .certifications-container { grid-template-columns: 1fr; }
+
+    /* Modal */
+    .modal-content          { padding: 24px 18px; }
+    .modal-header h2        { font-size: 30px; }
+    .app-screenshots        { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .screenshot-item img    { height: 260px; }
+    .feature-list,
+    .technology-list        { grid-template-columns: 1fr; }
+}
+
+/* ---------- Small phones: 600px ---------- */
+@media (max-width: 600px) {
+    .web-screenshots {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .web-screenshot-item img { height: auto; }
+    .web-screenshot-item h4  { font-size: 14px; }
+    .web-screenshot-item p   { font-size: 12px; }
+}
+
+/* ---------- Very small screens: 560px ---------- */
+/* Skills stay on one line and scroll sideways */
+@media (max-width: 560px) {
+    .skills-container {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 12px 4px 20px;
+        scroll-snap-type: x mandatory;
+    }
+
+    .skill-card {
+        flex: 0 0 160px;
+        scroll-snap-align: center;
+    }
+}
+
+/* ---------- Tiny screens: 400px ---------- */
+@media (max-width: 400px) {
+    .app-screenshots      { grid-template-columns: 1fr; }
+    .screenshot-item img  { height: 380px; }
+}
+
+
+/* =====================================================
+   14. REDUCED MOTION
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal { opacity: 1; }
+}
